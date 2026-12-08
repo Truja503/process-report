@@ -5679,21 +5679,32 @@ body{background:var(--dashboard-black)!important}
 @media(prefers-reduced-motion:reduce){.annual-card{transition:none}}
 </style><style id="ania-atmospheric-background">
 @media screen{
-:root{--dashboard-black:#08090c;--viz-bg:#0a0b0f;--viz-panel:rgba(24,25,32,.55);--viz-border:#ffffff20;--viz-text:#f7f7fb;--viz-muted:#c4c5d0}
-html,body{background:#08090c!important}
-main#top{position:relative;isolation:isolate;background:radial-gradient(ellipse at 85% 8%,#35333e66,transparent 38%),radial-gradient(ellipse at 8% 45%,#26243055,transparent 45%),linear-gradient(145deg,#08090c,#111218 52%,#08090c)!important}
-.hero,.annual-overview,.compact-sheet:not(.annual-overview){background:transparent!important;border-color:#ffffff18!important}
+:root{--viz-bg:#0a0a0a;--viz-panel:rgba(14,13,17,.8);--viz-border:rgba(186,168,191,.24);--viz-text:#f4f4f2;--viz-muted:#c4bdce}
+html,body{background:#0a0a0a!important}
+main#top{position:relative;isolation:isolate;background:transparent!important}
+.ania-reference-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#12101a,#0a0a0a 60%,#100d17)}
+.ania-reference-bg i{position:absolute;border-radius:50%;will-change:transform}
+.ania-reference-bg .a{width:80vmax;height:80vmax;left:-28vmax;top:-30vmax;background:radial-gradient(circle,rgba(124,114,191,.26),transparent 62%);animation:ania-d1 40s ease-in-out infinite alternate}
+.ania-reference-bg .b{width:70vmax;height:70vmax;right:-26vmax;top:20vh;background:radial-gradient(circle,rgba(66,52,94,.26),transparent 62%);animation:ania-d2 52s ease-in-out infinite alternate}
+.ania-reference-bg .c{width:60vmax;height:60vmax;left:12vw;bottom:-34vmax;background:radial-gradient(circle,rgba(186,168,191,.14),transparent 62%);animation:ania-d3 60s ease-in-out infinite alternate}
+.ania-reference-bg:after{content:"";position:absolute;inset:-56px 0 0 0;background-image:linear-gradient(rgba(186,168,191,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(186,168,191,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000,transparent 80%);animation:ania-grid 24s linear infinite}
+@keyframes ania-d1{to{transform:translate3d(18vmax,12vmax,0) scale(1.1)}}@keyframes ania-d2{to{transform:translate3d(-16vmax,-14vmax,0) scale(1.15)}}@keyframes ania-d3{to{transform:translate3d(22vmax,-10vmax,0) scale(.9)}}@keyframes ania-grid{to{transform:translateY(56px)}}
+.hero,.annual-overview,.compact-sheet:not(.annual-overview){background:transparent!important;border-color:var(--viz-border)!important}
 .annual-overview,.annual-overview>.wrap{isolation:auto!important}
-.ania-particle-field{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;opacity:1;pointer-events:none;mix-blend-mode:screen}
-.annual-card,.compact-sheet .viz-panel,.compact-sheet .viz-program,.compact-sheet .viz-historical{background:linear-gradient(135deg,#ffffff0d,#ffffff03),rgba(18,19,25,.48)!important;border:1px solid #ffffff20!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #ffffff12,0 10px 32px #00000030}
-.annual-card:hover{background:linear-gradient(135deg,#ffffff15,#ffffff06),rgba(23,24,31,.56)!important;border-color:#baa8bf80!important}
-.annual-direction{background:#ffffff12;border-color:#ffffff20}.annual-direction>div{background:#16171dbb;backdrop-filter:blur(10px)}
-.annual-history div,.annual-projects li,.compact-sheet .viz-kpi,.compact-sheet .viz-donut>div{background:#ffffff09!important}
-.annual-track,.viz-track{background:#ffffff15!important}.annual-stages .future,.journey-track .future,.viz-cell.future{background:#ffffff15!important}
-.annual-key,.annual-card h3,.annual-number span,.annual-note,.annual-selection small,.annual-history span{color:#d5d5df}
-.topbar{background:#0b0c11c9!important;border-bottom:1px solid #ffffff20!important;backdrop-filter:blur(18px)}
-.compact-evidence,.foot{background:#101116c9!important;border-color:#ffffff18!important}
+.ania-particle-field{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;opacity:.85;pointer-events:none}
+.annual-card,.compact-sheet .viz-panel,.compact-sheet .viz-program,.compact-sheet .viz-historical{background:rgba(14,13,17,.82)!important;border:1px solid var(--viz-border)!important;border-radius:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:none;transition:border-color .3s}
+.annual-card:hover{border-color:rgba(186,168,191,.6)!important;background:rgba(14,13,17,.82)!important}
+.annual-card:after,.ania-card-index i{display:none}
+.annual-card h3,.annual-key,.annual-number span,.annual-note,.annual-selection small,.annual-history span{color:#d5cddd}
+.annual-card h3{font-weight:400;font-size:15px}.annual-heading h2,.hero h1,.compact-sheet .section-head h2{font-family:'Work Sans',system-ui,sans-serif!important;font-weight:300!important;letter-spacing:-.025em!important}
+.annual-number b,.annual-hours>b,.annual-selection b,.annual-history b,.compact-sheet .viz-kpi strong{font-family:'Work Sans',system-ui,sans-serif!important;font-weight:200!important;letter-spacing:-.03em!important;color:#fff}
+.annual-direction{background:var(--viz-border);border-color:var(--viz-border);border-radius:12px}.annual-direction>div{background:rgba(14,13,17,.92)}.annual-history div,.annual-projects li,.compact-sheet .viz-kpi,.compact-sheet .viz-donut>div{background:rgba(8,7,10,.65)!important;border-radius:8px}
+.annual-track,.viz-track,.annual-stages .future,.journey-track .future,.viz-cell.future{background:#ffffff12!important}
+.topbar{background:rgba(10,10,10,.82)!important;border-bottom:1px solid var(--viz-border)!important;backdrop-filter:blur(16px)}
+.compact-evidence,.foot{background:rgba(14,13,17,.8)!important;border-color:var(--viz-border)!important}
 }
+@media(prefers-reduced-motion:reduce){.ania-reference-bg i,.ania-reference-bg:after{animation:none!important}}
+@media print{.ania-reference-bg{display:none!important}}
 </style></head>
 
 <body><a class="phase06-skip" href="#overview">Skip to executive overview</a><a class="skip" href="#overview">Skip to
@@ -5736,7 +5747,7 @@ main#top{position:relative;isolation:isolate;background:radial-gradient(ellipse 
         <div class="wrap note" style="padding-block:10px">JavaScript is disabled. All report sections and source tables
             remain available; interactive stage and filtering controls are inactive.</div>
     </noscript>
-    <main id="top"><canvas class="ania-particle-field" aria-hidden="true"></canvas><section class="hero">
+    <main id="top"><div class="ania-reference-bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div><canvas class="ania-particle-field" aria-hidden="true"></canvas><section class="hero">
             <div class="wrap">
                 <div class="hero-grid">
                     <div><img alt="ANIA" class="print-logo"
